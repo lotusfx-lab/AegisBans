@@ -10,7 +10,7 @@
   <packaging>pom</packaging>
 
   <name>AegisBans</name>
-  <description>A fresh, multi-platform punishment plugin inspired by LibertyBans</description>
+  <description>A fresh, multi-platform punishment plugin</description>
 
   <modules>
     <module>aegisbans-api</module>

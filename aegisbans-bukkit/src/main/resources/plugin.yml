@@ -5,7 +5,7 @@ api-version: 1.16
 folia-supported: true
 description: A fresh, multi-platform punishment plugin (ban, mute, warn, kick)
 author: AegisBans
-website: https://github.com/A248/LibertyBans
+website: https://github.com/lotusfx-lab/AegisBans
 softdepend:
   - PlaceholderAPI
 
