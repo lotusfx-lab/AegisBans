@@ -1,8 +1,6 @@
 # AegisBans
 
-A fresh, multi-platform Minecraft punishment plugin **inspired by [LibertyBans](https://github.com/A248/LibertyBans)**' feature set, but written from scratch. No LibertyBans source code is included or copied — only the ideas (ban/mute/warn/kick, temp punishments, UUID storage, alt-account blocking, shared database, layouts via config).
-
-> Licensing note: LibertyBans is AGPL-3.0. This project is an independent implementation and is MIT-licensed (see `LICENSE`). If you copy actual LibertyBans code, AGPL obligations apply instead.
+A fresh, multi-platform Minecraft punishment plugin.
 
 ## Documentation
 
