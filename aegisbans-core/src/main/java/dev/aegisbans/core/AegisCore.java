@@ -57,6 +57,8 @@ public final class AegisCore {
         Files.createDirectories(dataDirectory);
         this.config = new PluginConfig(dataDirectory.resolve("config.yml"), defaultConfig);
         GeyserSupport.configure(config);
+        OfflineUuidSupport.configureMode(
+                UuidMode.from(config.getString("settings.uuid-mode", "auto")));
         this.messages = new Messages(dataDirectory, config.getString("settings.default-language", "en"),
                 defaultMessages);
         this.storage = StorageFactory.create(config, dataDirectory);

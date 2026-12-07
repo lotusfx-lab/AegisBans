@@ -2,7 +2,6 @@ package dev.aegisbans.velocity;
 
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
-import com.velocitypowered.api.util.UuidUtils;
 import dev.aegisbans.api.PlayerIdentity;
 import dev.aegisbans.core.IdentityService;
 import dev.aegisbans.core.NetUtil;
@@ -52,10 +51,26 @@ public final class VelocityPlayerResolver implements PlayerResolver {
             if (knownUuid.isPresent()) {
                 return knownUuid;
             }
+            return Optional.of(new PlayerIdentity(input, parsedUuid,
+                    identities.lastIp(parsedUuid).orElse(null)));
         }
 
-        UUID uuid = parsedUuid != null ? parsedUuid : offlineUuid(input);
-        return Optional.of(new PlayerIdentity(input, uuid, identities.lastIp(uuid).orElse(null)));
+        // No recorded identity. Vanilla offline-mode uses a name-derived UUID.
+        UUID uuid = offlineUuid(input);
+        Optional<PlayerIdentity> offlineKnown = identities.byUuid(uuid); // match a previously joined offline name
+        if (offlineKnown.isPresent()) {
+            return offlineKnown;
+        }
+
+        dev.aegisbans.core.UuidMode mode = dev.aegisbans.core.OfflineUuidSupport.currentMode();
+        if (mode == dev.aegisbans.core.UuidMode.ONLINE) {
+            return Optional.empty(); // authenticated servers: don't guess unknown UUIDs
+        }
+        if (mode == dev.aegisbans.core.UuidMode.OFFLINE
+                || (mode == dev.aegisbans.core.UuidMode.AUTO && !serverOnlineMode())) {
+            return Optional.of(new PlayerIdentity(input, uuid, identities.lastIp(uuid).orElse(null)));
+        }
+        return Optional.empty(); // authenticated AUTO: no recorded identity, can't verify a UUID
     }
 
     @Override
@@ -70,8 +85,16 @@ public final class VelocityPlayerResolver implements PlayerResolver {
         return new PlayerIdentity(player.getUsername(), player.getUniqueId(), ip);
     }
 
+    private boolean serverOnlineMode() {
+        try {
+            return server.getConfiguration().isOnlineMode();
+        } catch (RuntimeException ignored) {
+            return true; // assume authenticated; don't invent offline UUIDs
+        }
+    }
+
     public static UUID offlineUuid(String name) {
-        return UuidUtils.generateOfflinePlayerUuid(name);
+        return dev.aegisbans.core.OfflineUuidSupport.derive(name);
     }
 
     private static UUID tryParseUuid(String value) {

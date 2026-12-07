@@ -280,6 +280,7 @@ Implementation note: PlaceholderAPI is `provided` (never shaded), and all classe
 ## Limitations / design choices
 
 - Offline players are resolved to a stable **offline-mode UUID** if no join record exists. On premium servers an online lookup will be correct once the player has joined at least once; for exact premium UUIDs pre-seed the `identities` table.
+- **Offline UUIDs supported**: vanilla `UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(UTF_8))` (case-sensitive); recorded name/UUID/IP checks first; `settings.uuid-mode` (`auto`/`online`/`offline`); shared `OfflineUuidSupport`, matching Bukkit + Velocity + Floodgate.
 - There is no plugin-message channel for instant cross-server kicks; enforcement is DB-driven on the next join/chat/command.
 - Velocity login checks run in the login event but read only the in-memory punishment cache; Bukkit join checks run asynchronously and kick on the main thread.
 - Folia is not specifically supported (the Bukkit adapter uses the classic scheduler).

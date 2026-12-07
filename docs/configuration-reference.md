@@ -36,6 +36,7 @@ Each idle connection costs memory on the client and the database server - keep t
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `broadcast-punishments` | boolean | `true` | Announce punishments/removals to everyone. |
+| `uuid-mode` | `auto` \| `online` \| `offline` | `auto` | Unknown-name UUID resolution. `auto` uses vanilla offline UUIDs when the server isn't authenticating online; `online` never guesses; `offline` always derives offline UUIDs. |
 | `default-language` | string | `en` | Fallback language code. Bundled: `en`, `es`, `de`, `fr`, `pt_BR`, `ru`, `nl`, `zh_CN`, `zh_TW`, `it`, `pl`, `ja`, `ko`, `tr`, `uk`, `hi`, `id`, `vi`, `th`, `ar`, `sv`, `da`, `no`, `fi`, `cs`, `el`, `hu`, `ro`. |
 | `use-client-locale` | boolean | `true` | Use the player's Minecraft language when no preference is saved. |
 | `enforce-ip-bans` | boolean | `true` | An IP-ban also blocks accounts that share the IP. |

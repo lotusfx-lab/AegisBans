@@ -235,6 +235,29 @@ web:
 
 Endpoints: `/` (dashboard), `/theme.css`, `/api/status`, `/api/active?type=ban|mute|warn`, `/api/history?target=<name|uuid|ip>`. With a token set, pass `?token=...` or `Authorization: Bearer ...`. Do not expose the port publicly without a token or a reverse proxy.
 
+## Offline UUIDs (cracked / offline-mode servers)
+
+AegisBans stores punishments by UUID. On authenticated servers those are Mojang account UUIDs; on `online-mode=false`, vanilla uses **offline UUIDs** derived from the name, and AegisBans follows the same scheme when it must guess.
+
+**Derivation.** `UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(UTF_8))` (Java `UUID.nameUUIDFromBytes`, MD5 "nameUUID"). **Names are case-sensitive** (`Steve` and `steve` derive different UUIDs on offline-mode). Known checks always run first, in order: online player → recorded identity by name (case-insensitive) → explicit UUID → recorded identity by UUID → recorded identity by derived offline UUID → derivation rules. Regional: `settings.uuid-mode`.
+
+**Targets.** `/ban Steve`, `/ban steve`, `/ban <uuid>`, `/ipban <ip>` all work. Because name matching is case-insensitive, a player who has joined is found by any capitalisation; only *never-seen* names rely on case-exact offline derivation.
+
+**`settings.uuid-mode`.**
+
+```yaml
+settings:
+  uuid-mode: auto     # auto | online | offline
+```
+
+- `auto` (default): known identities first; derive vanilla offline UUIDs for unknown names when the server isn't authenticating online (`Bukkit.getOnlineMode()` / Velocity `ProxyConfig.isOnlineMode()`); explicit UUIDs; Floodgate.
+- `online`: never guess; only recorded identities, explicit UUIDs, and online players resolve.
+- `offline`: always derive vanilla offline UUIDs for unknown names.
+
+**Mojang / premium UUIDs.** Unknown premium names aren't looked up online. Let players join once, or pre-seed `identities`, or run `online-mode` with `uuid-mode: online` to avoid creating misleading offline-UUID punishments.
+
+**Case change.** Renames are tracked once players join; punishments keyed to an earlier offline UUID stay keyed to that UUID.
+
 ## Geyser / Floodgate (Bedrock)
 
 Optional and off by default. Many networks let Bedrock players join through Geyser; with Floodgate, Bedrock accounts get generated UUIDs and a username prefix, and connections can appear to come from the Geyser proxy address.
@@ -435,7 +458,7 @@ Not specifically; the Bukkit adapter uses the classic scheduler.
 Yes with MySQL/MariaDB. Every instance must use identical connection settings.
 
 **Does it support offline-mode servers?**
-Yes. Names are resolved to offline-mode UUIDs when no join record exists. For exact premium UUIDs, let players join once so the identity is recorded.
+Yes. On servers with `online-mode=false`, unknown names are resolved to vanilla offline UUIDs (`UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(UTF_8))`, case-sensitive); Floodgate Bedrock accounts get Floodgate UUIDs when Floodgate is installed. Known joined names/UUIDs are checked first. See *Offline UUIDs*.
 
 **Can I import data from another punishment plugin?**
 There is no built-in importer. The schema is documented in the [developer guide](developer-guide.md#database-schema) if you want to script one.

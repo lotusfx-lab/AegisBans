@@ -42,6 +42,11 @@ geyser:
 
 settings:
   broadcast-punishments: true
+  # Unknown-name UUID resolution:
+  #   auto   - offline UUIDs when the server isn't authenticating online; recorded identities first
+  #   online - only recorded identities / explicit UUIDs; never guess offline UUIDs
+  #   offline - always derive vanilla offline-mode UUIDs for unknown names
+  uuid-mode: auto
   # Language fallback when a player has no saved preference. Bundled: en, es, de, fr, pt_BR.
   default-language: en
   # Use the player's Minecraft client language when they have not chosen one.

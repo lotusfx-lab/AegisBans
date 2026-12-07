@@ -8,16 +8,22 @@ import dev.aegisbans.core.storage.PunishmentStorage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.UUID;
 
 public final class BukkitPlayerResolver implements PlayerResolver {
 
     private final IdentityService identities;
+    private final java.util.function.BooleanSupplier onlineMode;
 
     public BukkitPlayerResolver(PunishmentStorage storage, IdentityService identities) {
+        this(storage, identities, Bukkit::getOnlineMode);
+    }
+
+    public BukkitPlayerResolver(PunishmentStorage storage, IdentityService identities,
+                                java.util.function.BooleanSupplier onlineMode) {
         this.identities = identities;
+        this.onlineMode = onlineMode;
     }
 
     @Override
@@ -44,13 +50,40 @@ public final class BukkitPlayerResolver implements PlayerResolver {
             return known;
         }
 
-        UUID uuid;
-        try {
-            uuid = UUID.fromString(input);
-        } catch (IllegalArgumentException ignored) {
-            uuid = offlineUuid(input);
+        Optional<UUID> parsedUuid = dev.aegisbans.core.OfflineUuidSupport.parseUuid(input);
+        if (parsedUuid.isPresent()) {
+            Optional<PlayerIdentity> knownUuid = identities.byUuid(parsedUuid.get());
+            if (knownUuid.isPresent()) {
+                return knownUuid;
+            }
+            return Optional.of(new PlayerIdentity(input, parsedUuid.get(),
+                    identities.lastIp(parsedUuid.get()).orElse(null)));
         }
-        return Optional.of(new PlayerIdentity(input, uuid, identities.lastIp(uuid).orElse(null)));
+
+        // No recorded identity. Vanilla offline-mode uses a name-derived UUID.
+        UUID uuid = offlineUuid(input);
+        Optional<PlayerIdentity> offlineKnown = identities.byUuid(uuid); // match a previously joined offline name
+        if (offlineKnown.isPresent()) {
+            return offlineKnown;
+        }
+
+        dev.aegisbans.core.UuidMode mode = dev.aegisbans.core.OfflineUuidSupport.currentMode();
+        if (mode == dev.aegisbans.core.UuidMode.ONLINE) {
+            return Optional.empty(); // authenticated servers: don't guess unknown UUIDs
+        }
+        if (mode == dev.aegisbans.core.UuidMode.OFFLINE
+                || (mode == dev.aegisbans.core.UuidMode.AUTO && !serverOnlineMode())) {
+            return Optional.of(new PlayerIdentity(input, uuid, identities.lastIp(uuid).orElse(null)));
+        }
+        return Optional.empty(); // authenticated AUTO: no recorded identity, can't verify a UUID
+    }
+
+    private boolean serverOnlineMode() {
+        try {
+            return onlineMode == null || onlineMode.getAsBoolean();
+        } catch (RuntimeException ignored) {
+            return true; // assume authenticated; don't invent offline UUIDs
+        }
     }
 
     @Override
@@ -67,7 +100,6 @@ public final class BukkitPlayerResolver implements PlayerResolver {
     }
 
     public static UUID offlineUuid(String name) {
-        // Minecraft's offline-mode UUID derivation is case-sensitive.
-        return UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8));
+        return dev.aegisbans.core.OfflineUuidSupport.derive(name);
     }
 }
