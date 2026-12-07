@@ -1,0 +1,69 @@
+# AegisBans configuration
+# Both the proxy and backend copies should point at the SAME database for shared punishments.
+
+storage:
+  # H2 (local file), MYSQL / MARIADB (shared), or MEMORY (testing only)
+  type: H2
+  mysql:
+    host: localhost
+    port: 3306
+    database: aegisbans
+    username: aegisbans
+    password: 'change-me'
+  # Connection pool (HikariCP). Tune for your player count / database.
+  pool:
+    # Keep these small: every idle connection holds buffers on both sides.
+    maximum-pool-size: 4
+    minimum-idle: 1
+    connection-timeout-ms: 10000
+    max-lifetime-ms: 1800000
+    idle-timeout-ms: 60000
+
+# Read-only web dashboard and JSON API (no extra dependencies).
+web:
+  enabled: false
+  host: 0.0.0.0
+  port: 8080
+  # Empty = public. When set, requests need ?token=... or "Authorization: Bearer ...".
+  token: ''
+  # dark | light | contrast
+  theme: dark
+
+# Optional Geyser / Floodgate (Bedrock) support. Off by default.
+geyser:
+  enabled: false
+  # Bedrock name prefix from Floodgate (often "." or "*"). Set "" to disable name matching.
+  username-prefix: "."
+  # Use Floodgate's API when it is installed (real Bedrock address, XUID, reliable detection).
+  use-floodgate-api: true
+  # Bedrock players connecting through Geyser often share the proxy address; opt in separately.
+  enforce-ip-bans: false
+  enforce-ip-mutes: false
+
+settings:
+  broadcast-punishments: true
+  # Language fallback when a player has no saved preference. Bundled: en, es, de, fr, pt_BR.
+  default-language: en
+  # Use the player's Minecraft client language when they have not chosen one.
+  use-client-locale: true
+  # When true, an IP-ban/mute also affects accounts sharing that IP.
+  enforce-ip-bans: true
+  enforce-ip-mutes: true
+  page-size: 10
+  # Active punishments are cached in memory. Joins, chats and placeholders never hit the DB.
+  # Set refresh to 0 to disable background reconciliation (writes still update the cache).
+  cache-refresh-seconds: 5
+  cache-max-entries: 10000
+  identity-cache-max-entries: 5000
+  default-ban-duration: perm
+  default-ipban-duration: perm
+  default-mute-duration: perm
+  default-ipmute-duration: perm
+  default-warn-duration: 30d
+  default-ipwarn-duration: 30d
+
+# Automatic extra punishment when a player reaches a warning count.
+# Format: "<type> <duration> <reason>". Example:
+warn-escalation:
+  3: 'mute 1d Automatic: 3 warnings'
+  5: 'ban perm Automatic: 5 warnings'

@@ -1,0 +1,123 @@
+name: AegisBans
+main: dev.aegisbans.bukkit.AegisBansBukkit
+version: 1.0.0
+api-version: 1.16
+folia-supported: true
+description: A fresh, multi-platform punishment plugin (ban, mute, warn, kick)
+author: AegisBans
+website: https://github.com/A248/LibertyBans
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  aegisbans:
+    description: Main AegisBans command. Aliases invoke the matching subcommand.
+    usage: /aegisbans help
+    aliases:
+      - ban
+      - ipban
+      - unban
+      - unbanip
+      - mute
+      - ipmute
+      - unmute
+      - unmuteip
+      - warn
+      - ipwarn
+      - unwarn
+      - unwarnip
+      - kick
+      - ipkick
+      - banlist
+      - mutelist
+      - history
+      - warns
+      - blame
+      - alts
+      - reload
+
+permissions:
+  aegisbans.admin:
+    description: Grants every AegisBans command and bypasses checks
+    default: op
+  aegisbans.exempt:
+    description: Cannot be punished by other staff members
+    default: false
+  aegisbans.ban:
+    description: Allows /ban
+    default: op
+  aegisbans.ipban:
+    description: Allows /ipban
+    default: op
+  aegisbans.unban:
+    description: Allows /unban
+    default: op
+  aegisbans.unbanip:
+    description: Allows /unbanip
+    default: op
+  aegisbans.mute:
+    description: Allows /mute
+    default: op
+  aegisbans.ipmute:
+    description: Allows /ipmute
+    default: op
+  aegisbans.unmute:
+    description: Allows /unmute
+    default: op
+  aegisbans.unmuteip:
+    description: Allows /unmuteip
+    default: op
+  aegisbans.warn:
+    description: Allows /warn
+    default: op
+  aegisbans.ipwarn:
+    description: Allows /ipwarn
+    default: op
+  aegisbans.unwarn:
+    description: Allows /unwarn
+    default: op
+  aegisbans.unwarnip:
+    description: Allows /unwarnip
+    default: op
+  aegisbans.kick:
+    description: Allows /kick
+    default: op
+  aegisbans.ipkick:
+    description: Allows /ipkick
+    default: op
+  aegisbans.banlist:
+    description: Allows /banlist
+    default: op
+  aegisbans.mutelist:
+    description: Allows /mutelist
+    default: op
+  aegisbans.history:
+    description: Allows /history
+    default: op
+  aegisbans.warns:
+    description: Allows /warns
+    default: op
+  aegisbans.blame:
+    description: Allows /blame
+    default: op
+  aegisbans.alts:
+    description: Allows /alts
+    default: op
+  aegisbans.help:
+    description: Allows /aegisbans help
+    default: true
+  aegisbans.language:
+    description: Allows /aegisbans language
+    default: true
+  aegisbans.templates:
+    description: Allows /aegisbans templates
+    default: op
+  aegisbans.gui:
+    description: Allows /aegisbans gui
+    default: op
+  aegisbans.gui.revoke:
+    description: Allows revoking punishments from the GUI
+    default: op
+  aegisbans.reload:
+    description: Allows /aegisbans reload
+    default: op

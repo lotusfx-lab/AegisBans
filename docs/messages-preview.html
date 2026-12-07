@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AegisBans - English message preview</title>
+<style>
+  :root{--bg:#0f1115;--fg:#e6e9ef;--muted:#9aa4b2;--card:#171a21;--border:#262b36;--accent:#60a5fa}
+  *{box-sizing:border-box}
+  body{margin:0;padding:2rem;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h1{margin:0 0 .25rem;font-size:1.5rem}
+  .sub{color:var(--muted);margin-bottom:1.5rem}
+  .toolbar{display:flex;gap:.75rem;margin-bottom:1.25rem}
+  input{flex:1;max-width:420px;padding:.5rem .65rem;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--fg)}
+  .count{color:var(--muted);align-self:center;font-size:.85rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1rem}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem}
+  .key{font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);margin-bottom:.4rem}
+  .raw{font:.78rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);white-space:pre-wrap;word-break:break-word;margin-bottom:.6rem}
+  .preview{background:var(--bg);border:1px dashed var(--border);border-radius:6px;padding:.55rem .65rem;white-space:pre-wrap;word-break:break-word;min-height:1.6rem}
+  .note{color:var(--muted);font-size:.8rem;margin-top:1.5rem}
+</style>
+</head>
+<body>
+<h1>AegisBans message preview</h1>
+<div class="sub">Every English message from <code>messages.yml</code>, rendered with its legacy colours and sample placeholder values.</div>
+<div class="toolbar"><input id="filter" placeholder="Filter by key or text..."><span class="count" id="count"></span></div>
+<div class="grid" id="grid"></div>
+<div class="note">Placeholders such as <code>{target}</code> are shown with sample values. Actual server output may also contain PlaceholderAPI tokens.</div>
+
+<script type="text/plain" id="source">
+# AegisBans messages. Legacy & colour codes are supported.
+# Placeholders use {name} syntax. Values are inserted as literal text, so player
+# input can never inject colour codes. PlaceholderAPI tokens (%player_name%) may
+# also be used when PlaceholderAPI is installed.
+
+error.no-permission: '&cYou do not have permission to do that.'
+error.usage: '&cUsage: {usage}'
+error.player-not-found: '&cNo identity found for &e{target}&c.'
+error.no-ip: '&cNo IP address is known for &e{target}&c.'
+error.exempt: '&cThat player is exempt from {type}.'
+error.not-found: '&cNo active {type} found for &e{target}&c.'
+error.invalid-page: '&cPage must be a positive number.'
+error.invalid-duration: '&cInvalid duration &e{value}&c. &7{detail}'
+error.unknown-command: '&cUnknown command. Use &e/aegisbans help&c.'
+error.players-only: '&cOnly players can do that.'
+error.template-not-found: '&cUnknown template &e{template}&c.'
+error.template-type: '&cTemplate &e{template} &cis for &e{type}&c.'
+
+punish.success: '&a{type} applied to &e{target} &afor &e{duration}&a: &e{reason}'
+undo.success: '&aRemoved &e{count} &aactive {type} record(s) for &e{target}&a.'
+warn.received: '&eYou have been warned: {reason}'
+warn.escalated: '&cRepeated warnings: &e{type} &cfor &e{duration}&c ({reason})'
+kick.reason: '&c{reason}'
+kick.ban: "&cYou are banned from this server.&7\nReason: &e{reason}&7\nDuration: &e{duration}&7\nID: &8{id}"
+mute.blocked: '&cYou are muted and cannot chat.&7 Reason: &e{reason}&7 Duration: &e{duration}'
+
+broadcast.punish: '&6[AegisBans] &e{operator} &7punished &e{target} &7with &c{type} &7for &e{duration}&7: {reason}'
+broadcast.kick: '&6[AegisBans] &e{operator} &7kicked &e{target}&7: {reason}'
+broadcast.undo: '&6[AegisBans] &e{operator} &7removed &c{type} &7for &e{target}&7.'
+
+list.header: '&6--- {title} (page {page}) ---'
+list.entry: '&e{target} &8- &7{reason} &8(&7by {operator}, {duration}, {date}&8)'
+list.empty: '&7No entries.'
+list.footer: '&7Use &e/{command} {next} &7for the next page.'
+
+alts.header: '&6--- Suspected alts of {target} ---'
+alts.entry: '&e{name} &8- &7{uuid} &8(&7{ip}&8)'
+
+templates.header: '&6--- Punishment templates ---'
+templates.entry: '&e#{name} &8- &7{type} &e{duration}&7: {reason}'
+
+language.current: '&7Current language: &e{locale} &7| Available: &e{available}'
+language.changed: '&aLanguage changed to &e{locale}&a.'
+language.unknown: '&cUnknown language &e{locale}&c. Available: &e{available}'
+language.players-only: '&cOnly players can save a language preference.'
+reload.success: '&aAegisBans configuration reloaded.'
+reload.failed: '&cReload failed - check the server log.'
+help.header: '&6AegisBans &7v{version} &8- punishment plugin'
+help.line: '&e/{command} &7- {description}'
+help.ban: 'Ban a player (optional duration and reason)'
+help.ipban: 'Ban an IP address or a player''s last IP'
+help.unban: 'Unban a player'
+help.unbanip: 'Unban an IP address'
+help.mute: 'Mute a player'
+help.ipmute: 'Mute an IP address or a player''s last IP'
+help.unmute: 'Unmute a player'
+help.unmuteip: 'Unmute an IP address'
+help.warn: 'Warn a player'
+help.ipwarn: 'Warn an IP address'
+help.unwarn: 'Remove a player''s active warnings'
+help.unwarnip: 'Remove an IP''s active warnings'
+help.kick: 'Kick a player'
+help.ipkick: 'Kick every account on an IP'
+help.banlist: 'List active bans'
+help.mutelist: 'List active mutes'
+help.history: 'Show a player''s full punishment history'
+help.warns: "Show a player's warnings"
+help.blame: 'Show punishments issued by a staff member'
+help.alts: 'List accounts sharing a player''s IP'
+help.language: 'Show or change your language'
+help.templates: 'List punishment templates'
+help.reload: 'Reload configuration'
+</script>
+
+<script>
+const COLORS = {0:'#000000',1:'#0000AA',2:'#00AA00',3:'#00AAAA',4:'#AA0000',5:'#AA00AA',
+  6:'#FFAA00',7:'#AAAAAA',8:'#555555',9:'#5555FF',a:'#55FF55',b:'#55FFFF',
+  c:'#FF5555',d:'#FF55FF',e:'#FFFF55',f:'#FFFFFF'};
+const SAMPLES = {usage:'/ban <player> [duration] [reason]', target:'Notch', type:'ban', duration:'7d',
+  reason:'Griefing', id:'3f2c9a1e-...', operator:'Admin', count:2, template:'griefing',
+  value:'1x', detail:'Invalid duration',
+  title:'BANS', page:1, command:'banlist', next:2, name:'Notch', uuid:'069a79f4-...',
+  ip:'203.0.113.42', date:'2026-12-07 12:00:00 UTC', active:'true', locale:'es_mx',
+  available:'en, es, de, fr, pt_BR, ru, nl, ...', version:'1.0.0', description:'Ban a player'};
+
+function escapeHtml(text) {
+  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function render(text) {
+  const parts = text.split(/(&[0-9a-fk-or])/gi);
+  let state = {color:null, bold:false, italic:false, underline:false, strike:false, obf:false};
+  let html = '';
+  for (const part of parts) {
+    if (/^&[0-9a-fk-or]$/i.test(part)) {
+      const code = part[1].toLowerCase();
+      if (COLORS[code]) state = {color:COLORS[code], bold:false, italic:false, underline:false, strike:false, obf:false};
+      else if (code === 'l') state.bold = true;
+      else if (code === 'o') state.italic = true;
+      else if (code === 'n') state.underline = true;
+      else if (code === 'm') state.strike = true;
+      else if (code === 'k') state.obf = true;
+      else if (code === 'r') state = {color:null, bold:false, italic:false, underline:false, strike:false, obf:false};
+      continue;
+    }
+    if (!part) continue;
+    const style = [
+      state.color ? `color:${state.color}` : '',
+      state.bold ? 'font-weight:700' : '',
+      state.italic ? 'font-style:italic' : '',
+      state.underline ? 'text-decoration:underline' : '',
+      state.strike ? 'text-decoration:line-through' : '',
+      state.obf ? 'filter:blur(2px)' : ''
+    ].filter(Boolean).join(';');
+    html += `<span style="${style}">${escapeHtml(part)}</span>`;
+  }
+  return html;
+}
+
+function parseYaml(raw) {
+  const messages = [];
+  for (const line of raw.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const separator = trimmed.indexOf(': ');
+    if (separator < 0) continue;
+    const key = trimmed.slice(0, separator);
+    let value = trimmed.slice(separator + 2).trim();
+    if (value.startsWith("'")) value = value.slice(1, -1).replace(/''/g, "'");
+    else if (value.startsWith('"')) value = value.slice(1, -1).replace(/\\n/g, '\n').replace(/\\"/g, '"');
+    messages.push({key, value});
+  }
+  return messages;
+}
+
+function substitute(text) {
+  return text.replace(/\{(\w+)\}/g, (match, name) => SAMPLES[name] ?? match);
+}
+
+const messages = parseYaml(document.getElementById('source').textContent);
+const grid = document.getElementById('grid');
+const count = document.getElementById('count');
+
+function draw(filter) {
+  const needle = filter.trim().toLowerCase();
+  const visible = messages.filter(m => !needle || m.key.toLowerCase().includes(needle)
+      || m.value.toLowerCase().includes(needle));
+  grid.innerHTML = visible.map(m => `
+    <div class="card">
+      <div class="key">${m.key}</div>
+      <div class="raw">${escapeHtml(m.value)}</div>
+      <div class="preview">${render(substitute(m.value))}</div>
+    </div>`).join('');
+  count.textContent = `${visible.length} / ${messages.length} messages`;
+}
+
+draw('');
+document.getElementById('filter').addEventListener('input', event => draw(event.target.value));
+</script>
+</body>
+</html>

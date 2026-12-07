@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>dev.aegisbans</groupId>
+  <artifactId>aegisbans-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+
+  <name>AegisBans</name>
+  <description>A fresh, multi-platform punishment plugin inspired by LibertyBans</description>
+
+  <modules>
+    <module>aegisbans-api</module>
+    <module>aegisbans-core</module>
+    <module>aegisbans-bukkit</module>
+    <module>aegisbans-velocity</module>
+  </modules>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Java 16 is the maximum runtime for Paper 1.16.5; newer servers run this fine. -->
+    <maven.compiler.release>16</maven.compiler.release>
+    <paper.version>1.21.4-R0.1-SNAPSHOT</paper.version>
+    <velocity.version>3.4.0</velocity.version>
+    <snakeyaml.version>2.3</snakeyaml.version>
+    <h2.version>2.3.232</h2.version>
+    <hikari.version>6.3.3</hikari.version>
+    <!-- Adventure is bundled natively by Paper 1.16.5+ and Velocity 1.1+.
+         4.7.0 is exactly what Paper 1.16.5 ships, so the compiler rejects any
+         API that would be missing on the oldest supported server. -->
+    <adventure.version>4.7.0</adventure.version>
+    <mysql.version>8.4.0</mysql.version>
+    <mariadb.version>3.5.1</mariadb.version>
+    <junit.version>5.11.4</junit.version>
+    <shade.version>3.6.0</shade.version>
+    <surefire.version>3.5.2</surefire.version>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>papermc</id>
+      <url>https://repo.papermc.io/repository/maven-public/</url>
+    </repository>
+  </repositories>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>dev.aegisbans</groupId>
+        <artifactId>aegisbans-api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dev.aegisbans</groupId>
+        <artifactId>aegisbans-core</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.yaml</groupId>
+        <artifactId>snakeyaml</artifactId>
+        <version>${snakeyaml.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.h2database</groupId>
+        <artifactId>h2</artifactId>
+        <version>${h2.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.mysql</groupId>
+        <artifactId>mysql-connector-j</artifactId>
+        <version>${mysql.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.mariadb.jdbc</groupId>
+        <artifactId>mariadb-java-client</artifactId>
+        <version>${mariadb.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.zaxxer</groupId>
+        <artifactId>HikariCP</artifactId>
+        <version>${hikari.version}</version>
+      </dependency>
+      <!-- Adventure is deliberately not version-managed here: each platform API
+           (Paper, Velocity) brings the Adventure version it was built against.
+           The core module pins 4.9.3 itself to stay 1.16.5-compatible. -->
+
+      <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>${junit.version}</version>
+        <scope>test</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>${surefire.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-shade-plugin</artifactId>
+          <version>${shade.version}</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

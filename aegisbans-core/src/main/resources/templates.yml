@@ -1,0 +1,24 @@
+# Punishment templates. Use them as: /ban <player> #griefing
+# A template can set type (optional), duration and reason.
+# type may be omitted to reuse the command's type (e.g. /mute <player> #custom).
+templates:
+  griefing:
+    type: ban
+    duration: 7d
+    reason: 'Griefing'
+  hacking:
+    type: ban
+    duration: perm
+    reason: 'Hacking / cheating'
+  spam:
+    type: mute
+    duration: 1h
+    reason: 'Spamming'
+  advertising:
+    type: mute
+    duration: 1d
+    reason: 'Advertising'
+  rudeness:
+    type: warn
+    duration: 30d
+    reason: 'Being rude'

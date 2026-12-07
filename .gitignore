@@ -1,0 +1,31 @@
+# Build output
+target/
+build/
+out/
+dist/
+
+# Maven wrapper caches
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/downloaded-maven*
+
+# Built artifacts (attached to releases, not committed)
+*.jar
+*.war
+*.class
+!**/src/**/*.jar
+
+# Runtime server data / configs generated at runtime
+plugins/AegisBans/
+velocity/plugins/aegisbans/
+*.log
+
+# Editor noise
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Secrets - never commit real configuration
+*.secret
+**/config.local.yml
+**/messages.local.yml

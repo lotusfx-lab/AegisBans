@@ -1,0 +1,72 @@
+# AegisBans messages. Legacy & colour codes are supported.
+# Placeholders use {name} syntax. Values are inserted as literal text, so player
+# input can never inject colour codes. PlaceholderAPI tokens (%player_name%) may
+# also be used when PlaceholderAPI is installed.
+
+error.no-permission: '&cYou do not have permission to do that.'
+error.usage: '&cUsage: {usage}'
+error.player-not-found: '&cNo identity found for &e{target}&c.'
+error.no-ip: '&cNo IP address is known for &e{target}&c.'
+error.exempt: '&cThat player is exempt from {type}.'
+error.not-found: '&cNo active {type} found for &e{target}&c.'
+error.invalid-page: '&cPage must be a positive number.'
+error.invalid-duration: '&cInvalid duration &e{value}&c. &7{detail}'
+error.unknown-command: '&cUnknown command. Use &e/aegisbans help&c.'
+error.players-only: '&cOnly players can do that.'
+error.template-not-found: '&cUnknown template &e{template}&c.'
+error.template-type: '&cTemplate &e{template} &cis for &e{type}&c.'
+
+punish.success: '&a{type} applied to &e{target} &afor &e{duration}&a: &e{reason}'
+undo.success: '&aRemoved &e{count} &aactive {type} record(s) for &e{target}&a.'
+warn.received: '&eYou have been warned: {reason}'
+warn.escalated: '&cRepeated warnings: &e{type} &cfor &e{duration}&c ({reason})'
+kick.reason: '&c{reason}'
+kick.ban: "&cYou are banned from this server.&7\nReason: &e{reason}&7\nDuration: &e{duration}&7\nID: &8{id}"
+mute.blocked: '&cYou are muted and cannot chat.&7 Reason: &e{reason}&7 Duration: &e{duration}'
+
+broadcast.punish: '&6[AegisBans] &e{operator} &7punished &e{target} &7with &c{type} &7for &e{duration}&7: {reason}'
+broadcast.kick: '&6[AegisBans] &e{operator} &7kicked &e{target}&7: {reason}'
+broadcast.undo: '&6[AegisBans] &e{operator} &7removed &c{type} &7for &e{target}&7.'
+
+list.header: '&6--- {title} (page {page}) ---'
+list.entry: '&e{target} &8- &7{reason} &8(&7by {operator}, {duration}, {date}&8)'
+list.empty: '&7No entries.'
+list.footer: '&7Use &e/{command} {next} &7for the next page.'
+
+alts.header: '&6--- Suspected alts of {target} ---'
+alts.entry: '&e{name} &8- &7{uuid} &8(&7{ip}&8)'
+
+templates.header: '&6--- Punishment templates ---'
+templates.entry: '&e#{name} &8- &7{type} &e{duration}&7: {reason}'
+
+language.current: '&7Current language: &e{locale} &7| Available: &e{available}'
+language.changed: '&aLanguage changed to &e{locale}&a.'
+language.unknown: '&cUnknown language &e{locale}&c. Available: &e{available}'
+language.players-only: '&cOnly players can save a language preference.'
+reload.success: '&aAegisBans configuration reloaded.'
+reload.failed: '&cReload failed - check the server log.'
+help.header: '&6AegisBans &7v{version} &8- punishment plugin'
+help.line: '&e/{command} &7- {description}'
+help.ban: 'Ban a player (optional duration and reason)'
+help.ipban: 'Ban an IP address or a player''s last IP'
+help.unban: 'Unban a player'
+help.unbanip: 'Unban an IP address'
+help.mute: 'Mute a player'
+help.ipmute: 'Mute an IP address or a player''s last IP'
+help.unmute: 'Unmute a player'
+help.unmuteip: 'Unmute an IP address'
+help.warn: 'Warn a player'
+help.ipwarn: 'Warn an IP address'
+help.unwarn: 'Remove a player''s active warnings'
+help.unwarnip: 'Remove an IP''s active warnings'
+help.kick: 'Kick a player'
+help.ipkick: 'Kick every account on an IP'
+help.banlist: 'List active bans'
+help.mutelist: 'List active mutes'
+help.history: 'Show a player''s full punishment history'
+help.warns: "Show a player's warnings"
+help.blame: 'Show punishments issued by a staff member'
+help.alts: 'List accounts sharing a player''s IP'
+help.language: 'Show or change your language'
+help.templates: 'List punishment templates'
+help.reload: 'Reload configuration'
